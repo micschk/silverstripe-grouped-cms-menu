@@ -1,0 +1,24 @@
+{
+  "name": "xddesigners/silverstripe-grouped-cms-menu",
+  "description": "Collapsible, grouped CMS menu for Silverstripe CMS 6 with configurable Font Awesome. Keeps the native admin sidebar (collapse + version); colours/logo are left to the project.",
+  "type": "silverstripe-vendormodule",
+  "keywords": ["silverstripe", "cms", "menu", "grouped", "admin", "theme"],
+  "license": "BSD-3-Clause",
+  "authors": [
+    { "name": "XD designers", "homepage": "https://www.xd.nl/" }
+  ],
+  "require": {
+    "php": "^8.1",
+    "silverstripe/framework": "^6",
+    "silverstripe/admin": "^3"
+  },
+  "autoload": {
+    "psr-4": {
+      "XD\\GroupedCmsMenu\\": "src/"
+    }
+  },
+  "extra": {
+    "branch-alias": { "dev-main": "1.x-dev" },
+    "expose": ["client"]
+  }
+}

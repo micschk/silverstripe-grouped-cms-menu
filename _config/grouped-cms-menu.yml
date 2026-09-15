@@ -1,0 +1,11 @@
+---
+Name: xddesigners-grouped-cms-menu
+After: 'framework/*, cms/*'
+---
+SilverStripe\Admin\LeftAndMain:
+  extra_requirements_css:
+    - 'xddesigners/silverstripe-grouped-cms-menu:client/dist/cms-menu.css'
+  extra_requirements_javascript:
+    - 'xddesigners/silverstripe-grouped-cms-menu:client/dist/cms-menu.js'
+  extensions:
+    - XD\GroupedCmsMenu\Extensions\GroupedCmsMenuExtension
