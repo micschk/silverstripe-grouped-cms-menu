@@ -11,7 +11,7 @@
 					<span class="text">$Title</span>
 				</a>
 				<button type="button" class="cms-menu__group-toggle" aria-label="<%t XD\\GroupedCmsMenu.Toggle 'Toggle group' %>">
-					<i class="fa-sharp fa-regular fa-chevron-down" aria-hidden="true"></i>
+					<span class="cms-menu__group-toggle-icon font-icon-down-open" aria-hidden="true"></span>
 				</button>
 				<ul class="cms-menu__group-items">
 					<% loop $Children %>

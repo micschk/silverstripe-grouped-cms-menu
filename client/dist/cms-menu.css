@@ -4,32 +4,45 @@
     position: relative;
 }
 
-/* Chevron toggle sits over the right of the group's header row (not the children). */
+/* Chevron toggle sits over the right of the group's header row (not the children).
+   As tall as an admin menu row (16px padding + 20px line + 16px padding on admin 3), so the
+   chevron lines up with the group title. */
 .cms-menu__list .cms-menu__group-toggle {
     position: absolute;
     top: 0;
     right: 0;
     z-index: 2;
     width: 44px;
-    height: 44px;
+    height: 52px;
     padding: 0;
     background: transparent;
     border: 0;
+    color: inherit;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-/* Chevron: fa-chevron-down when collapsed, swapped to fa-chevron-up when the group is open.
-   A glyph swap rather than a CSS rotate/transform — the Font Awesome kit force-resets both
-   `transform` and `rotate` on fa-* icons, so a rotation never sticks. */
-.cms-menu__list .cms-menu__group-toggle i {
+/* Chevron: the admin's own icon font (font-icon-down-open), so it renders whether or not
+   Font Awesome is loaded. Turned upside down when the group is open; no fa-* class is involved,
+   so a Font Awesome kit does not reset the rotation. */
+.cms-menu__list .cms-menu__group-toggle-icon {
+    display: inline-block;
     margin: 0;
+    font-size: 14px;
+    line-height: 1;
+    transition: transform .15s ease-in-out;
 }
 
-.cms-menu__list .cms-menu__group.opened > .cms-menu__group-toggle i::before {
-    content: "\f077" !important; /* fa-chevron-up */
+.cms-menu__list .cms-menu__group.opened > .cms-menu__group-toggle .cms-menu__group-toggle-icon {
+    transform: rotate(180deg);
+}
+
+/* Collapsed (icon-only) sidebar: no toggle. In the 60px column it would sit on top of the
+   group's icon, and the items open on hover there (see below), so it has nothing to do. */
+.cms-menu.collapsed .cms-menu__list .cms-menu__group-toggle {
+    display: none;
 }
 
 /* Children list */
@@ -44,9 +57,17 @@
     display: none;
 }
 
-/* Indent the group's children so they read as nested. */
-.cms-menu__list .cms-menu__group-items li a {
-    padding-left: 3.2rem;
+/* Indent the group's children so they read as nested: the icon along with the text, both by
+   24px against the group's own row. Inside an open group the admin gives a row padding-left: 5px
+   (li.opened a) and its absolutely positioned icon left: 10px (.opened .menu__icon), so
+   5 + 24 = 29px and 10 + 24 = 34px.
+   Expanded sidebar only; the collapsed one keeps the admin's icon column. */
+.cms-menu:not(.collapsed) .cms-menu__list .cms-menu__group-items li a {
+    padding-left: 29px;
+}
+
+.cms-menu:not(.collapsed) .cms-menu__list .cms-menu__group-items li a .menu__icon {
+    left: 34px;
 }
 
 /* Collapsed (icon-only) sidebar: reveal children on hover of the group. */
